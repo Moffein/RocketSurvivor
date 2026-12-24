@@ -117,7 +117,7 @@ namespace EntityStates.RocketSurvivorSkills.Special
                         }
 
                         bool centerRocket = i == 1 || RocketSurvivor.Modules.Config.pocketICBMEnableKnockback.Value;
-                        ProjectileManager.instance.FireProjectile(GetProjectilePrefab(centerRocket), aimRay2.origin, Util.QuaternionSafeLookRotation(aimDirection), base.gameObject, damageMult * this.damageStat * GetDamageCoefficient(), (centerRocket ? GetForce() * 0.25f : 0f), isCrit, DamageColorIndex.Default, null, -1f);
+                        ProjectileManager.instance.FireProjectile(GetProjectilePrefab(centerRocket), aimRay2.origin, Util.QuaternionSafeLookRotation(aimDirection), base.gameObject, damageMult * this.damageStat * GetDamageCoefficient(), (centerRocket ? GetForce() * 0.25f : 0f), isCrit, DamageColorIndex.Default, null, -1f, damageTypeInternal);
                         aimRay2.direction = rotation * aimRay2.direction;
                     }
                 }
