@@ -1,3 +1,9 @@
+`1.1.7`
+
+- Fixed damagesource implementation being borked.
+	- Fixes "Bonus knockback against heavy enemies" being borked, but if this actually proves to be too annoying, let me know.
+- Re-enabled itemdisplays, added CharacterFixer dependency.
+
 `1.1.6`
 
 - Fixed the mod attempting to add 2 keyitemslots.

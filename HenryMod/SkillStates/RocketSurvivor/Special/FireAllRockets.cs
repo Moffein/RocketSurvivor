@@ -45,6 +45,9 @@ namespace EntityStates.RocketSurvivorSkills.Special
             }
             damageTypeInternal.damageSource = DamageSource.Special;
 
+            damageTypeInternalNoKnockbackBonus = damageTypeInternal;
+            if (damageTypeInternalNoKnockbackBonus.HasModdedDamageType(RocketSurvivor.DamageTypes.ScaleForceToMass)) damageTypeInternalNoKnockbackBonus.RemoveModdedDamageType(RocketSurvivor.DamageTypes.ScaleForceToMass);
+
             ModifyStats();
         }
 
@@ -94,7 +97,7 @@ namespace EntityStates.RocketSurvivorSkills.Special
                 float damageMult = RocketSurvivor.RocketSurvivorPlugin.GetICBMDamageMult(base.characterBody);
 
                 //Copied from Bandit2
-                if (RocketSurvivor.Modules.Config.pocketICBM.Value&& base.characterBody && base.characterBody.inventory && base.characterBody.inventory.GetItemCount(DLC1Content.Items.MoreMissile) > 0)
+                if (RocketSurvivor.Modules.Config.pocketICBM.Value&& base.characterBody && base.characterBody.inventory && base.characterBody.inventory.GetItemCountEffective(DLC1Content.Items.MoreMissile) > 0)
                 {
                     Vector3 rhs = Vector3.Cross(Vector3.up, aimRay.direction);
                     Vector3 axis = Vector3.Cross(aimRay.direction, rhs);
@@ -111,13 +114,9 @@ namespace EntityStates.RocketSurvivorSkills.Special
                     for (int i = 0; i < 3; i++)
                     {
                         aimDirection = aimRay2.direction;
-                        if (shotsRemaining != baseShotCount)
-                        {
-                            //aimDirection = Util.ApplySpread(aimRay2.direction, 0f, 3f, 1f, 1f);
-                        }
-
                         bool centerRocket = i == 1 || RocketSurvivor.Modules.Config.pocketICBMEnableKnockback.Value;
-                        ProjectileManager.instance.FireProjectile(GetProjectilePrefab(centerRocket), aimRay2.origin, Util.QuaternionSafeLookRotation(aimDirection), base.gameObject, damageMult * this.damageStat * GetDamageCoefficient(), (centerRocket ? GetForce() * 0.25f : 0f), isCrit, DamageColorIndex.Default, null, -1f);
+                        ProjectileManager.instance.FireProjectile(GetProjectilePrefab(centerRocket), aimRay2.origin, Util.QuaternionSafeLookRotation(aimDirection), base.gameObject, damageMult * this.damageStat * GetDamageCoefficient(), (centerRocket ? GetForce() * 0.25f : 0f), isCrit, DamageColorIndex.Default, null, -1f,
+                            centerRocket ? damageTypeInternal : damageTypeInternalNoKnockbackBonus);
                         aimRay2.direction = rotation * aimRay2.direction;
                     }
                 }
@@ -198,7 +197,7 @@ namespace EntityStates.RocketSurvivorSkills.Special
         private RocketSkillInfo selectedRocketSkill;
         private bool isCrit;
         private float fireStopwatch;
-        private DamageTypeCombo damageTypeInternal;
+        private DamageTypeCombo damageTypeInternal, damageTypeInternalNoKnockbackBonus;
 
         public float delayBetweenShots;
         public int shotsRemaining;

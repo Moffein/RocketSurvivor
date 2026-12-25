@@ -30,16 +30,16 @@ namespace RocketSurvivor.Modules
         {
             GameObject rocketPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Toolbot/ToolbotGrenadeLauncherProjectile.prefab").WaitForCompletion().InstantiateClone("RocketSurvivorRocketProjectile", true);//"RoR2/Base/Drones/PaladinRocket.prefab"
 
-            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
-            pd.damageType = DamageTypeCombo.GenericPrimary;
-            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
-
             ProjectileSimple ps = rocketPrefab.GetComponent<ProjectileSimple>();
             ps.desiredForwardSpeed = 75f;// 20.96f should be equivalent to tf2 rockets (1100HU/S) but this doesn't seem to be the case in-game.
             ps.lifetime = 20f;
 
             ProjectileImpactExplosion pie = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
             InitializeImpactExplosion(pie);
+
+            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
+            pd.damageType = DamageTypeCombo.GenericPrimary;
+            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
 
             GameObject explosionEffect;
             if (!EntityStates.RocketSurvivorSkills.Primary.FireRocket.explosionEffectPrefab)
@@ -96,16 +96,16 @@ namespace RocketSurvivor.Modules
         {
             GameObject rocketPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Toolbot/ToolbotGrenadeLauncherProjectile.prefab").WaitForCompletion().InstantiateClone("RocketSurvivorRocketNoBlastJumpProjectile", true);//"RoR2/Base/Drones/PaladinRocket.prefab"
 
-            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
-            pd.damageType = DamageTypeCombo.GenericPrimary;
-            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
-
             ProjectileSimple ps = rocketPrefab.GetComponent<ProjectileSimple>();
             ps.desiredForwardSpeed = 75f;// 20.96f should be equivalent to tf2 rockets (1100HU/S) but this doesn't seem to be the case in-game.
             ps.lifetime = 20f;
 
             ProjectileImpactExplosion pie = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
             InitializeImpactExplosion(pie);
+
+            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
+            pd.damageType = DamageTypeCombo.GenericPrimary;
+            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
 
             GameObject explosionEffect;
             if (!EntityStates.RocketSurvivorSkills.Primary.FireRocket.explosionEffectPrefab)
@@ -157,10 +157,6 @@ namespace RocketSurvivor.Modules
         {
             GameObject rocketPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Toolbot/ToolbotGrenadeLauncherProjectile.prefab").WaitForCompletion().InstantiateClone("RocketSurvivorRocketAltProjectile", true);//"RoR2/Base/Drones/PaladinRocket.prefab"
 
-            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
-            pd.damageType = DamageTypeCombo.GenericPrimary;
-            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
-
             ProjectileSimple ps = rocketPrefab.GetComponent<ProjectileSimple>();
             ps.desiredForwardSpeed = 75f * 1.8f;// 20.96f should be equivalent to tf2 rockets (1100HU/S) but this doesn't seem to be the case in-game.
             ps.lifetime = 20f;
@@ -168,6 +164,10 @@ namespace RocketSurvivor.Modules
 
             ProjectileImpactExplosion pie = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
             InitializeImpactExplosion(pie);
+
+            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
+            pd.damageType = DamageTypeCombo.GenericPrimary;
+            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
 
             GameObject explosionEffect;
             if (!EntityStates.RocketSurvivorSkills.Primary.FireRocketAlt.explosionEffectPrefab)
@@ -247,10 +247,6 @@ namespace RocketSurvivor.Modules
         {
             GameObject rocketPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Toolbot/ToolbotGrenadeLauncherProjectile.prefab").WaitForCompletion().InstantiateClone("RocketSurvivorRocketAltNoBlastJumpProjectile", true);//"RoR2/Base/Drones/PaladinRocket.prefab"
 
-            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
-            pd.damageType = DamageTypeCombo.GenericPrimary;
-            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
-
             ProjectileSimple ps = rocketPrefab.GetComponent<ProjectileSimple>();
             ps.desiredForwardSpeed = 75f * 1.8f;// 20.96f should be equivalent to tf2 rockets (1100HU/S) but this doesn't seem to be the case in-game.
             ps.lifetime = 20f;
@@ -258,6 +254,10 @@ namespace RocketSurvivor.Modules
 
             ProjectileImpactExplosion pie = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
             InitializeImpactExplosion(pie);
+
+            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
+            pd.damageType = DamageTypeCombo.GenericPrimary;
+            pd.damageType.AddModdedDamageType(DamageTypes.ScaleForceToMass);
 
             GameObject explosionEffect;
             if (!EntityStates.RocketSurvivorSkills.Primary.FireRocketAlt.explosionEffectPrefab)
@@ -416,8 +416,6 @@ namespace RocketSurvivor.Modules
             projectileImpactExplosion.lifetimeRandomOffset = 0f;
             projectileImpactExplosion.offsetForLifetimeExpiredSound = 0f;
             projectileImpactExplosion.timerAfterImpact = false;
-
-            projectileImpactExplosion.GetComponent<ProjectileDamage>().damageType = DamageType.Generic;
         }
 
         private static GameObject CreateGhostPrefab(string ghostName)

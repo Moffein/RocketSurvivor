@@ -34,7 +34,7 @@ namespace RocketSurvivor
     {
         public const string MODUID = "com.EnforcerGang.RocketSurvivor";
         public const string MODNAME = "RocketSurvivor";
-        public const string MODVERSION = "1.1.6";
+        public const string MODVERSION = "1.1.7";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "MOFFEIN";
@@ -71,8 +71,7 @@ namespace RocketSurvivor
             Modules.Projectiles.RegisterProjectiles(); // add and register custom projectiles
             new Modules.LanguageTokens();
 
-            //TODO: Fix for DLC4
-            //Modules.ItemDisplays.PopulateDisplays(); // collect item display prefabs for use in our display rules
+            Modules.ItemDisplays.PopulateDisplays(); // collect item display prefabs for use in our display rules
 
             // survivor initialization
             new RocketSurvivorSetup().Initialize();
